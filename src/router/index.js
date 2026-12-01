@@ -59,7 +59,9 @@ const router = createRouter({
     ],
 })
 
-router.beforeEach(async (to, from, next) => {
+
+
+router.beforeEach(async (to, _from) => {
     const authStore = useAuthStore()
 
     if (!authStore.isInitialized) {
@@ -67,17 +69,16 @@ router.beforeEach(async (to, from, next) => {
             await authStore.restoreSession()
         } catch (err) {
             console.error('السيرفر متوقف أو لا يستجيب:', err)
-            return next({ name: 'serverError' })
+            return { name: 'serverError' }
         }
     }
 
     if (to.meta.requiresAuth && !authStore.isAuthenticated) {
-        next('/login')
+        return '/login'
     } else if (to.path === '/login' && authStore.isAuthenticated) {
-        next({ name: 'TasksList' })
-    } else {
-        next()
+        return { name: 'TasksList' }
     }
 })
+
 
 export default router

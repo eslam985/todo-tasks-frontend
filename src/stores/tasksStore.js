@@ -23,11 +23,6 @@ export const useTasksStore = defineStore('tasks', {
         message: '',
         isLoading: false,
         isCooldown: false,
-        isShowSideBar: false,
-        notification: {
-            show: false,
-            message: '',
-        },
     }),
     getters: {
         isLoadingState: (state) => state.isCooldown === true || state.isLoading === true,
@@ -261,20 +256,6 @@ export const useTasksStore = defineStore('tasks', {
                     this.isCooldown = false
                 }, 500)
             }
-        },
-
-        triggerNotification(msg) {
-            this.notification.show = true
-            this.notification.message = msg
-
-            setTimeout(() => {
-                this.notification.show = false
-                this.notification.message = ''
-            }, 3000)
-        },
-
-        openSide() {
-            this.isShowSideBar = !this.isShowSideBar
         },
     },
 })

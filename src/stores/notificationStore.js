@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 
-export const useNotificationStore = defineStore('tasks', {
+export const useNotificationStore = defineStore('notification', {
     state: () => ({
         isShowSideBar: false,
         notification: {
