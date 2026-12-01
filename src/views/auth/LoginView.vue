@@ -1,12 +1,12 @@
 <script setup>
 import { ref } from 'vue'
-import { useAuthStore } from '../../stores/auth'
-import { useTasksStore } from '../../stores/tasksStore'
 import { useRouter } from 'vue-router'
+import { useAuthStore } from '../../stores/auth'
+import { useNotificationStore } from "@/stores/notificationStore"
 
+const notiStore = useNotificationStore()
 const router = useRouter()
 const authStore = useAuthStore()
-const tasksStore = useTasksStore()
 
 const email = ref('')
 const password = ref('')
@@ -24,11 +24,11 @@ const handleSubmit = async () => {
 
     if (isSuccess) {
         authStore.successMessage = 'Login successful'
-        tasksStore.triggerNotification(authStore.successMessage)
+        notiStore.triggerNotification(authStore.successMessage)
         router.push('/tasks')
     } else {
         console.log('فشل تسجيل الدخول:', authStore.errorMessage)
-        tasksStore.triggerNotification(authStore.errorMessage)
+        notiStore.triggerNotification(authStore.errorMessage)
     }
 }
 </script>

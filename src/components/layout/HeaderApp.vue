@@ -2,10 +2,11 @@
 import { ref } from 'vue'
 
 import { useAuthStore } from '@/stores/auth.js'
-import { useRouter, useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
+import { useNotificationStore } from "@/stores/notificationStore"
 import { useTasksStore } from '@/stores/tasksStore'
-
+const notiStore = useNotificationStore()
 const tasksStore = useTasksStore()
 const authStore = useAuthStore()
 const router = useRouter()
@@ -14,7 +15,7 @@ const route = useRoute()
 const handleLogoutClick = async () => {
     await authStore.logoutUser()
 
-    tasksStore.triggerNotification('تم تسجيل الخروج بنجاح.')
+    notiStore.triggerNotification('تم تسجيل الخروج بنجاح.')
 
     router.push('/login')
 }
@@ -25,9 +26,9 @@ const HandleSearch = () => {
     tasksStore.search(searchInput.value)
 
     if (tasksStore.searchResults?.length < 1)
-        tasksStore.triggerNotification(`Not result Found for '${searchInput.value}'`)
+        notiStore.triggerNotification(`Not result Found for '${searchInput.value}'`)
     if (tasksStore.searchResults?.length > 0)
-        tasksStore.triggerNotification(`Found '${tasksStore.searchResults.length}' result`)
+        notiStore.triggerNotification(`Found '${tasksStore.searchResults.length}' result`)
 
     searchInput.value = ''
 }
