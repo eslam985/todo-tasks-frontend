@@ -38,7 +38,7 @@ const handleSubmit = async () => {
         class="min-h-screen bg-background flex items-center justify-center p-4 sm:p-6 select-none relative"
     >
         <div
-            class="w-full max-w-md bg-[#ffffff9c] rounded-2xl border border-custom-border shadow-xl p-8 space-y-6"
+            class="w-full max-w-md bg-card-bg rounded-2xl border border-custom-border shadow-xl p-8 space-y-6"
         >
             <div class="text-center space-y-2">
                 <div

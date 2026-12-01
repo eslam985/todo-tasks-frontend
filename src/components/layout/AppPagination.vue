@@ -29,9 +29,8 @@ const goToPage = (newPage) => {
 
     console.log('page: ', page)
     console.log('newPage: ', newPage)
-    if (page < 1 || page > totalPages.value || page === currentPage.value || props.isLoading) {
-        return
-    }
+    if (props.isLoading) return
+
     emit('change-page', page)
 }
 
@@ -73,8 +72,8 @@ const visiblePages = computed(() => {
 <template>
     <div
         v-if="totalPages > 0"
-        class="flex flex-col-reverse sm:flex-row items-center justify-between gap-fluid-gap p-fluid-p bg-card-bg border-t border-custom-border text-fluid-xs">
-
+        class="flex flex-col-reverse sm:flex-row items-center justify-between gap-fluid-gap p-fluid-p bg-card-bg border-t border-custom-border text-fluid-xs"
+    >
         <!-- تفاصيل عدد البيانات والصفحات -->
         <div class="text-sub font-medium">
             Showing page
@@ -92,8 +91,9 @@ const visiblePages = computed(() => {
             <button
                 type="button"
                 @click="goToPage(currentPage - 1)"
-                :disabled="currentPage === 1 || isLoading"
-                class="px-2.5 py-1.5 rounded-lg border border-custom-border font-semibold text-sub hover:bg-background disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer">
+                :disabled="currentPage <= 1 || isLoading"
+                class="px-2.5 py-1.5 rounded-lg border border-custom-border font-semibold text-sub hover:bg-background disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
+            >
                 Previous
             </button>
 
@@ -102,8 +102,8 @@ const visiblePages = computed(() => {
                 <span
                     v-if="p === '...'"
                     :key="`dots-${index}`"
-                    class="px-1.5 text-sub select-none font-semibold">
-
+                    class="px-1.5 text-sub select-none font-semibold"
+                >
                     ...
                 </span>
                 <button
@@ -117,8 +117,8 @@ const visiblePages = computed(() => {
                         currentPage === p
                             ? 'bg-accent text-white shadow-sm shadow-accent/20'
                             : 'border border-custom-border text-sub hover:bg-background',
-                    ]">
-
+                    ]"
+                >
                     {{ p }}
                 </button>
             </template>
@@ -127,8 +127,9 @@ const visiblePages = computed(() => {
             <button
                 type="button"
                 @click="goToPage(currentPage + 1)"
-                :disabled="currentPage === totalPages || isLoading"
-                class="px-2.5 py-1.5 rounded-lg border border-custom-border font-semibold text-sub hover:bg-background disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer">
+                :disabled="currentPage >= totalPages || isLoading"
+                class="px-2.5 py-1.5 rounded-lg border border-custom-border font-semibold text-sub hover:bg-background disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
+            >
                 Next
             </button>
         </div>
